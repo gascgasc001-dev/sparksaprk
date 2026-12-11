@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy Birthday, My Dear! ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Mukta+Malar:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#0b0616;--bg2:#2a0f33;--card:rgba(36,16,44,.78);--line:rgba(246,200,107,.35);--ink:#fbeaf1;--soft:#d9a7bb;--accent:#ff7aa2;--gold:#f6c86b;--box:#c9264f;--shadow:rgba(0,0,0,.6);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,var(--bg2),var(--bg1) 65%) fixed;background-color:var(--bg1);color:var(--ink);font-family:"Mukta Malar","Noto Sans Tamil",Latha,system-ui,sans-serif;overflow-x:hidden;text-align:center}
+main{position:relative;z-index:2;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px 16px}
+.hidden{display:none!important}
+#sky,#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+#sky{z-index:0}#hearts{z-index:10}
+.star{position:absolute;width:2px;height:2px;border-radius:50%;background:#fff;animation:tw var(--t) ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes tw{50%{opacity:.15}}
+.script{font-family:"Great Vibes","Brush Script MT",cursive;color:var(--gold);font-weight:400;line-height:1.1;margin:0 0 .25em;text-shadow:0 0 18px rgba(246,200,107,.45)}
+h1.script{font-size:clamp(2.6rem,10vw,4.4rem)}
+.sub{color:var(--soft);font-size:1.15rem;margin:0 0 1.2em}
+.big{font-size:4rem;margin-bottom:.1em;filter:drop-shadow(0 0 18px rgba(255,122,162,.6))}
+.count{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.count div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;min-width:76px;backdrop-filter:blur(6px);box-shadow:0 8px 24px var(--shadow)}
+.count b{display:block;font-size:2rem;color:var(--gold);font-variant-numeric:tabular-nums}
+.count span{font-size:.85rem;color:var(--soft)}
+.gift{position:relative;display:block;width:180px;height:175px;margin:22px auto 10px;border:0;background:none;padding:0;cursor:pointer;animation:wiggle 2.4s ease-in-out infinite}
+.gift::after{content:"";position:absolute;inset:-30px -20px -10px;border-radius:50%;background:radial-gradient(circle,rgba(246,200,107,.35),transparent 65%);z-index:-1;animation:glow 2.4s ease-in-out infinite}
+@keyframes glow{50%{opacity:.4;transform:scale(.9)}}
+.gift:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:10px}
+.lid,.base{position:absolute;background:var(--box);border-radius:6px;box-shadow:0 10px 30px var(--shadow)}
+.base{bottom:0;left:12px;width:156px;height:115px}
+.lid{top:32px;left:0;width:180px;height:38px;filter:brightness(1.15);z-index:2;transition:transform .9s ease,opacity .9s ease}
+.lid::before,.base::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:24px;transform:translateX(-50%);background:var(--gold)}
+.bow{position:absolute;top:-24px;left:50%}
+.bow::before,.bow::after{content:"";position:absolute;top:0;width:40px;height:28px;border:7px solid var(--gold);border-radius:50%}
+.bow::before{right:0;transform:rotate(-20deg)}.bow::after{left:0;transform:rotate(20deg)}
+.gift.open{animation:none;cursor:default}.gift.open::after{display:none}
+.gift.open .lid{transform:translate(50px,-200px) rotate(35deg);opacity:0}
+.gift.open .base{transition:opacity .6s .5s,transform .6s .5s;opacity:0;transform:scale(.6)}
+@keyframes wiggle{0%,78%,100%{transform:rotate(0)}84%{transform:rotate(-6deg)}90%{transform:rotate(6deg)}95%{transform:rotate(-3deg)}}
+.tap{color:var(--soft);font-size:1.1rem;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.4}}
+.card{background:var(--card);border:1px solid var(--line);max-width:540px;width:100%;border-radius:24px;padding:32px 22px;backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,122,162,.08),0 20px 60px var(--shadow),0 0 60px rgba(255,122,162,.15)}
+.card h2{font-size:clamp(2.1rem,8.5vw,3.2rem)}
+.card h2,.card p,.card button{opacity:0;transform:translateY(12px);transition:opacity .8s,transform .8s}
+.card p{margin:.35em 0;font-size:clamp(1.02rem,4.3vw,1.22rem);line-height:1.8}
+.card .show{opacity:1;transform:none}
+.card .last{color:var(--accent);font-weight:600;margin-top:1em;text-shadow:0 0 14px rgba(255,122,162,.4)}
+.again{margin-top:1.2em;font:inherit;font-size:1rem;color:var(--bg1);background:var(--gold);border:0;border-radius:999px;padding:10px 22px;cursor:pointer}
+.again:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+.heart,.bit{position:absolute;bottom:-50px;animation:rise var(--d) linear forwards}
+.bit{bottom:auto;top:50%;left:50%;width:8px;height:12px;border-radius:2px;animation:burst 1.6s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes rise{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:.85}100%{transform:translate(var(--dx),-115vh) rotate(var(--r));opacity:0}}
+@keyframes burst{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+@media (prefers-reduced-motion:reduce){.gift,.gift::after,.tap,.star{animation:none}}
+</style>
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<div id="hearts" aria-hidden="true"></div>
+<main>
+  <section id="locked" class="hidden">
+    <div class="big">🎁</div>
+    <h1 class="script">A surprise is waiting…</h1>
+    <p class="sub">This gift opens only on 13 December 💝</p>
+    <div class="count">
+      <div><b id="d">0</b><span>Days</span></div>
+      <div><b id="h">00</b><span>Hours</span></div>
+      <div><b id="m">00</b><span>Minutes</span></div>
+      <div><b id="s">00</b><span>Seconds</span></div>
+    </div>
+  </section>
+
+  <section id="ready" class="hidden">
+    <h1 class="script">It’s your day! 🎉</h1>
+    <p class="sub">A little gift, just for you…</p>
+    <button class="gift" id="gift" aria-label="Open your gift"><span class="lid"><span class="bow"></span></span><span class="base"></span></button>
+    <p class="tap" id="tap">Tap to open 💌</p>
+  </section>
+
+  <section id="msg" class="card hidden">
+    <h2 class="script">Happy Birthday, My Dear! ❤️🎂</h2>
+    <p>உன் வாழ்க்கையில் ஒவ்வொரு நாளும்<br>புன்னகையோடு மலரட்டும்…</p>
+    <p>உன் கனவுகள் அனைத்தும் நிஜமாகட்டும்…</p>
+    <p>உன் கண்களில் எப்போதும் மகிழ்ச்சி இருக்கட்டும்…</p>
+    <p>உன் இதயத்தில் என்றும் அமைதி நிலைக்கட்டும்…</p>
+    <p>ஆயிரம் பேர் உன் வாழ்க்கையில் வந்தாலும்,<br>உன் சந்தோஷத்திற்காக மனதார நினைக்கும்<br>ஒரு இதயமாக நான் என்றும் இருப்பேன்…</p>
+    <p class="last">இனிய பிறந்தநாள் வாழ்த்துகள் என் அன்பான SPARK👀! ❤️🌹</p>
+    <button class="again" id="again">Open it again 🎁</button>
+  </section>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const EMOJI = ['❤️','💖','💕','💗','✨','🌹'];
+const COLORS = ['#f6c86b','#ff7aa2','#ffffff','#c9264f','#b58cff'];
+const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd = (a, b) => a + Math.random() * (b - a);
+let timer, opened = false;
+
+// Twinkling stars
+for (let i = 0; i < 90; i++) {
+  const s = document.createElement('span');
+  s.className = 'star';
+  s.style.left = rnd(0, 100) + '%';
+  s.style.top = rnd(0, 100) + '%';
+  if (Math.random() < .2) s.style.width = s.style.height = '3px';
+  s.style.setProperty('--t', rnd(2, 5) + 's');
+  s.style.setProperty('--dl', rnd(0, 4) + 's');
+  $('sky').appendChild(s);
+}
+
+// Floating hearts
+function heart() {
+  const h = document.createElement('span');
+  h.className = 'heart';
+  h.textContent = EMOJI[Math.random() * EMOJI.length | 0];
+  h.style.left = rnd(0, 100) + '%';
+  h.style.fontSize = rnd(16, 38) + 'px';
+  h.style.setProperty('--d', rnd(6, 11) + 's');
+  h.style.setProperty('--dx', rnd(-60, 60) + 'px');
+  h.style.setProperty('--r', rnd(-45, 45) + 'deg');
+  h.addEventListener('animationend', () => h.remove());
+  $('hearts').appendChild(h);
+}
+setInterval(heart, calm ? 1500 : 420);
+
+// Confetti burst when the gift opens
+function confetti() {
+  if (calm) return;
+  for (let i = 0; i < 90; i++) {
+    const c = document.createElement('span');
+    c.className = 'bit';
+    c.style.background = COLORS[i % COLORS.length];
+    const a = rnd(0, Math.PI * 2), r = rnd(120, Math.min(innerWidth, innerHeight) * .6);
+    c.style.setProperty('--x', Math.cos(a) * r + 'px');
+    c.style.setProperty('--y', Math.sin(a) * r + 'px');
+    c.style.setProperty('--r', rnd(-540, 540) + 'deg');
+    c.addEventListener('animationend', () => c.remove());
+    $('hearts').appendChild(c);
+  }
+}
+
+// Unlocks every year on 13 December (visitor's own date). Add #preview to the link to test.
+function isBirthday() {
+  const n = new Date();
+  return location.hash === '#preview' || (n.getMonth() === 11 && n.getDate() === 13);
+}
+function nextBirthday() {
+  const n = new Date();
+  let t = new Date(n.getFullYear(), 11, 13);
+  if (n >= t) t = new Date(n.getFullYear() + 1, 11, 13);
+  return t;
+}
+const pad = v => String(v).padStart(2, '0');
+function tick() {
+  if (isBirthday()) return render();
+  const s = Math.max(0, Math.floor((nextBirthday() - new Date()) / 1000));
+  $('d').textContent = Math.floor(s / 86400);
+  $('h').textContent = pad(Math.floor(s % 86400 / 3600));
+  $('m').textContent = pad(Math.floor(s % 3600 / 60));
+  $('s').textContent = pad(s % 60);
+}
+function render() {
+  clearInterval(timer);
+  if (opened) return;
+  const b = isBirthday();
+  $('locked').classList.toggle('hidden', b);
+  $('ready').classList.toggle('hidden', !b);
+  if (!b) { tick(); timer = setInterval(tick, 1000); }
+}
+
+// Open the gift
+$('gift').addEventListener('click', function () {
+  if (opened) return;
+  opened = true;
+  this.classList.add('open');
+  $('tap').style.visibility = 'hidden';
+  confetti();
+  for (let i = 0; i < 40; i++) setTimeout(heart, i * 60);
+  setTimeout(() => {
+    $('ready').classList.add('hidden');
+    const m = $('msg');
+    m.classList.remove('hidden');
+    [...m.children].forEach((el, i) => setTimeout(() => el.classList.add('show'), 300 + i * 900));
+  }, 1300);
+});
+
+// Replay
+$('again').addEventListener('click', () => {
+  const m = $('msg');
+  [...m.children].forEach(el => el.classList.remove('show'));
+  m.classList.add('hidden');
+  $('gift').classList.remove('open');
+  $('tap').style.visibility = '';
+  opened = false;
+  render();
+});
+
+addEventListener('hashchange', render);
+render();
+</script>
+</body>
+</html>
